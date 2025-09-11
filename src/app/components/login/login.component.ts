@@ -9,6 +9,8 @@ import { RoleService } from 'src/app/service/role.service';
 import { Role } from 'src/app/models/role';
 import { UserResponse } from 'src/app/responses/user/user.response';
 import { timestamp } from 'rxjs';
+import { HttpErrorResponse } from '@angular/common/http';
+import { AuthService } from 'src/app/service/auth.service';
 
 @Component({
   selector: 'app-login',
@@ -36,7 +38,8 @@ export class LoginComponent implements OnInit {
     private router: Router,
     private userService: UserService,
     private tokenService: TokenService,
-    private roleService: RoleService
+    private roleService: RoleService,
+    private authService: AuthService
   ) {}
 
   ngOnInit() {
@@ -109,6 +112,42 @@ export class LoginComponent implements OnInit {
         // alert(error?.error?.message); // Có thể ẩn alert này nếu bạn muốn chỉ hiển thị dưới dạng lỗi HTML
         this.errorMessage =
           'Đăng nhập không thành công, tài khoản hoặc mật khẩu sai.'; // Cập nhật thông báo lỗi
+      },
+    });
+  }
+
+  loginWithGoogle() {
+    debugger;
+    this.authService.authenticate('google').subscribe({
+      next: (url: string) => {
+        debugger;
+        // Chuyển hướng người dùng đến URL đăng nhập Google
+        window.location.href = url;
+      },
+      error: (error: HttpErrorResponse) => {
+        debugger;
+        console.error(
+          'Lỗi khi xác thực với Google:',
+          error?.error?.message ?? ''
+        );
+      },
+    });
+  }
+
+    loginWithFacebook() {
+    debugger;
+    this.authService.authenticate('facebook').subscribe({
+      next: (url: string) => {
+        debugger;
+        // Chuyển hướng người dùng đến URL đăng nhập Facebook
+        window.location.href = url;
+      },
+      error: (error: HttpErrorResponse) => {
+        debugger;
+        console.error(
+          'Lỗi khi xác thực với Facebook:',
+          error?.error?.message ?? ''
+        );
       },
     });
   }

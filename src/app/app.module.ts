@@ -19,6 +19,7 @@ import { PostComponent } from './components/posts/post/post.component';
 import { UserUpdateComponent } from './components/users/user-update/user-update.component';
 import { CategoryListComponent } from './components/categories/category-list/category-list.component';
 import { AdminComponent } from './components/admin/admin.component';
+import { AuthCallbackComponent } from './components/auth-callback/auth-callback.component';
 
 @NgModule({
   declarations: [
@@ -36,6 +37,7 @@ import { AdminComponent } from './components/admin/admin.component';
     UserUpdateComponent,
     CategoryListComponent,
     AdminComponent,
+    AuthCallbackComponent,
   ],
   imports: [
     ReactiveFormsModule,

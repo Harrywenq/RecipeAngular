@@ -83,6 +83,15 @@
                     </button>
                 </div>
 
+                <div class="social-login-buttons">
+                    <button type="button" (click)="loginWithGoogle()" class="social-button google-button">
+                        Đăng nhập với Google
+                    </button>
+                    <button type="button" (click)="loginWithFacebook()" class="social-button facebook-button">
+                        Đăng nhập với Facebook
+                    </button>
+                </div>
+
                 <p class="register-text">
                     Bạn chưa có tài khoản?
                     <a [routerLink]="'/register'" class="register-link">Tạo tài khoản ngay!</a>

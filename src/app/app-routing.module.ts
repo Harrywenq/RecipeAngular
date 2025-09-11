@@ -13,6 +13,7 @@ import { CategoryListComponent } from './components/categories/category-list/cat
 import { AdminComponent } from './components/admin/admin.component';
 import { AuthGuardFn } from './guards/auth.guard';
 import { AdminGuardFn } from './guards/admin.guard';
+import { AuthCallbackComponent } from './components/auth-callback/auth-callback.component';
 
 const routes: Routes = [
   { path: 'home', component: HomeComponent },
@@ -26,6 +27,8 @@ const routes: Routes = [
   { path: 'posts', component: PostComponent },
   { path: 'user-update/:id', component: UserUpdateComponent },
   { path: 'category-list', component: CategoryListComponent },
+  { path: 'social/login/:loginType', component: LoginComponent },
+  { path: 'social/callback', component: AuthCallbackComponent },
   { path: '**', redirectTo: 'home' },
 ];
 
